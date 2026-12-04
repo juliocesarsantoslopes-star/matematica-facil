@@ -39,6 +39,13 @@ button.pri{background:var(--mark);color:#1B2A4A}
 .top{display:flex;justify-content:space-between;color:var(--mute);margin-bottom:8px}
 .q{font-size:1.3rem;line-height:1.45;margin:0 0 16px}
 input{width:100%;font:700 1.4rem system-ui,sans-serif;color:var(--ink);background:var(--paper);border:2px solid var(--ink);border-radius:8px;padding:10px 12px;margin-bottom:12px}
+.opt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;margin-bottom:10px;font-size:1.1rem}
+.opt b{display:inline-flex;align-items:center;justify-content:center;flex:none;width:30px;height:30px;border:2px solid var(--ink);border-radius:50%;font-size:.95rem}
+.opt:disabled{cursor:default}
+.opt.right{border-color:var(--ok);box-shadow:3px 3px 0 var(--ok);background:color-mix(in srgb,var(--ok) 22%,var(--card))}
+.opt.wrong{border-color:var(--bad);box-shadow:3px 3px 0 var(--bad);background:color-mix(in srgb,var(--bad) 22%,var(--card))}
+.opt.right::after{content:"✓";margin-left:auto;font-weight:800;color:var(--ok)}
+.opt.wrong::after{content:"✗";margin-left:auto;font-weight:800;color:var(--bad)}
 .row{display:flex;gap:10px;flex-wrap:wrap}
 .tip{background:var(--mark);color:#1B2A4A;border-radius:6px;padding:8px 10px;margin:0 0 12px}
 .fb{font-weight:700;margin:0 0 6px}.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
@@ -135,6 +142,8 @@ return P(V[d])()}}
 });
 const SUB={fun:{1:"valor numérico de função afim",2:"valor numérico de função quadrática",3:"vértice e valor mínimo da parábola"},prog:{1:"termo geral da PA",2:"soma dos termos da PA",3:"soma dos termos da PG"},pot:{1:"equação exponencial simples",2:"definição de logaritmo",3:"equação exponencial com expoentes iguais"},trig:{1:"Pitágoras: hipotenusa",2:"Pitágoras: cateto",3:"seno de 30° em problemas de rampa"},pct:{1:"porcentagem de um valor",2:"desconto percentual",3:"juros compostos"}};
 const app=document.getElementById("app");let S={};
+const r2=x=>Math.round(x*100)/100;
+function mkOpts(a){const A=r2(a),int=Number.isInteger(A),st=Math.max(1,Math.round(Math.abs(A)*.1)),pool=int?[A+1,A-1,A+2,A-2,A+st,A-st,A+2*st,A-2*st,A*2,A/2,-A,A+10,A-10]:[A+1,A-1,A+.5,A-.5,A+2,A-2,A*1.1,A*.9,A*2,A/2,A+.1,A-.1],seen=new Set([A]),out=[];for(const x of sh(pool)){const v=r2(x);if(out.length<3&&!seen.has(v)&&(A<0||v>=0)&&(!int||Number.isInteger(v))){seen.add(v);out.push(v)}}for(let k=3;out.length<3;k++){const v=r2(A+k);if(!seen.has(v)){seen.add(v);out.push(v)}}return sh([A,...out])}
 let TM;const mm=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
 function tick(){const s=Math.max(0,Math.ceil((S.end-Date.now())/1000)),el=document.getElementById("tm");if(el){el.textContent=mm(s);el.style.color=s<=300?"var(--bad)":""}if(s<=0){clearInterval(TM);end(true)}}
 function menu(){let b=0;try{b=+localStorage.getItem("dm_best")||0}catch(e){}
@@ -145,25 +154,25 @@ function menu(){let b=0;try{b=+localStorage.getItem("dm_best")||0}catch(e){}
 function start(k){clearInterval(TM);S={k,i:0,score:0,streak:0,res:[],miss:{},hint:false,done:false,end:Date.now()+1600000};TM=setInterval(tick,1000);next()}
 function next(){if(S.i>=10)return end();
  const d=S.i<3?1:S.i<7?2:3,key=S.k=="mix"?P(Object.keys(TOPICS)):S.k;
- const [q,a,tip,ex,sub]=TOPICS[key].g(d);S.cur={q,a,tip,ex,d,key,sub};S.hint=false;S.done=false;draw()}
+ const [q,a,tip,ex,sub]=TOPICS[key].g(d);S.cur={q,a,tip,ex,d,key,sub,opts:mkOpts(a)};S.hint=false;S.done=false;draw()}
 function draw(){const c=S.cur;
  const bar=Array.from({length:10},(_,i)=>`<i class="${i<S.i?S.res[i]:i==S.i?"now":""}"></i>`).join("");
  app.innerHTML=`<div class="top"><span>Questão ${S.i+1} de 10</span><span id="tm" style="font-weight:700">${mm(Math.max(0,Math.ceil((S.end-Date.now())/1000)))}</span><span>${S.score} pontos</span></div><div class="bar">${bar}</div>
  <div class="card"><p class="q">${c.q}</p><div id="tip"></div>
- <input id="ans" inputmode="decimal" autocomplete="off" aria-label="Sua resposta" placeholder="Sua resposta">
- <div class="row"><button class="pri" id="ok">Responder</button><button id="hint">Dica (−3)</button></div></div><div id="fb"></div>`;
- const inp=document.getElementById("ans");inp.focus();
- inp.onkeydown=e=>{if(e.key=="Enter")check()};
- document.getElementById("ok").onclick=check;
+ <div id="opts">${c.opts.map((o,i)=>`<button class="opt" data-i="${i}"><b>${"ABCD"[i]}</b><span>${F(o)}</span></button>`).join("")}</div>
+ <div class="row"><button id="hint">Dica (−3)</button></div></div><div id="fb"></div>`;
+ document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>check(+b.dataset.i));
+ 
+ 
  document.getElementById("hint").onclick=()=>{S.hint=true;document.getElementById("tip").innerHTML=`<p class="tip">Dica: ${c.tip}</p>`}}
-function check(){if(S.done)return;const inp=document.getElementById("ans"),v=parseFloat(inp.value.replace(",","."));
- if(isNaN(v)){inp.focus();return}
+function check(pick){if(S.done)return;const v=S.cur.opts[pick];
+ 
  S.done=true;const c=S.cur,ok=Math.abs(v-c.a)<0.01;let g=0;
  if(ok){S.streak++;g=Math.max(5,10+Math.min(S.streak-1,5)*2-(S.hint?3:0));S.score+=g}else S.streak=0;
  S.res[S.i]=ok?"ok":"no";
  if(!ok){const id=c.key+"|"+(c.sub||c.d);S.miss[id]=S.miss[id]||{n:0,tip:c.tip};S.miss[id].n++;S.miss[id].tip=c.tip}
- document.getElementById("ok").disabled=true;document.getElementById("hint").disabled=true;inp.disabled=true;
- document.getElementById("fb").innerHTML=`<div class="card"><p class="fb ${ok?"ok":"no"}">${ok?`Correto! +${g} pontos${S.streak>2?` (${S.streak} acertos seguidos)`:""}`:`Não foi dessa vez. A resposta é ${F(c.a)}.`}</p><p style="margin:0 0 12px">${c.ex}</p><button class="pri" id="nx">${S.i==9?"Ver resultado":"Próxima"}</button></div>`;
+ document.getElementById("hint").disabled=true;document.querySelectorAll(".opt").forEach((b,i)=>{b.disabled=true;if(Math.abs(c.opts[i]-c.a)<0.01)b.classList.add("right");else if(i==pick)b.classList.add("wrong")});
+ document.getElementById("fb").innerHTML=`<div class="card"><p class="fb ${ok?"ok":"no"}">${ok?`Correto! +${g} pontos${S.streak>2?` (${S.streak} acertos seguidos)`:""}`:`Não foi dessa vez. A alternativa correta é a letra ${"ABCD"[c.opts.findIndex(o=>Math.abs(o-c.a)<0.01)]} (${F(c.a)}).`}</p><p style="margin:0 0 12px">${c.ex}</p><button class="pri" id="nx">${S.i==9?"Ver resultado":"Próxima"}</button></div>`;
  const n=document.getElementById("nx");n.focus();n.onclick=()=>{S.i++;next()}}
 function end(to){clearInterval(TM);const hits=S.res.filter(x=>x=="ok").length;let b=0;
  try{b=+localStorage.getItem("dm_best")||0;if(S.score>b){b=S.score;localStorage.setItem("dm_best",b)}}catch(e){}
