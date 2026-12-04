@@ -4,7 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Desafio Matemático</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<meta name="theme-color" content="#1B2A4A">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Desafio">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&display=swap">
 <style>
 :root{--paper:#F1F5F2;--grid:#CCDAD8;--ink:#1B2A4A;--card:#FFFFFF;--mark:#FFD84D;--ok:#1F7A4D;--bad:#B93A32;--mute:#5B6785;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -12,14 +20,14 @@ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:en
 :root[data-theme="dark"]{--paper:#141B2D;--grid:#222C45;--ink:#E8ECF7;--card:#1D2640;--mark:#F2C94C;--ok:#52C98B;--bad:#FF7B72;--mute:#9AA6C6}
 *{box-sizing:border-box}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;min-height:100vh;background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font:400 17px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif}
+body{margin:0;min-height:100vh;background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font:400 17px/1.5 system-ui,sans-serif}
 main{max-width:520px;margin:0 auto;padding:20px 16px 40px}
 h1,h2{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:800;line-height:1.1;margin:0}
 h1{font-size:2.3rem}
 h1 span{background:var(--mark);color:#1B2A4A;padding:0 .2em}
 .sub{color:var(--mute);margin:8px 0 20px}
 .card{background:var(--card);border:2px solid var(--ink);border-radius:10px;box-shadow:4px 4px 0 var(--ink);padding:16px;margin-bottom:16px}
-button{font:700 1rem "Atkinson Hyperlegible",system-ui,sans-serif;color:var(--ink);background:var(--card);border:2px solid var(--ink);border-radius:8px;padding:12px 16px;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+button{font:700 1rem system-ui,sans-serif;color:var(--ink);background:var(--card);border:2px solid var(--ink);border-radius:8px;padding:12px 16px;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
 button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
 button:focus-visible,input:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
 button.pri{background:var(--mark);color:#1B2A4A}
@@ -30,7 +38,7 @@ button.pri{background:var(--mark);color:#1B2A4A}
 .bar i.ok{background:var(--ok)}.bar i.no{background:var(--bad)}.bar i.now{background:var(--mark)}
 .top{display:flex;justify-content:space-between;color:var(--mute);margin-bottom:8px}
 .q{font-size:1.3rem;line-height:1.45;margin:0 0 16px}
-input{width:100%;font:700 1.4rem "Atkinson Hyperlegible",system-ui,sans-serif;color:var(--ink);background:var(--paper);border:2px solid var(--ink);border-radius:8px;padding:10px 12px;margin-bottom:12px}
+input{width:100%;font:700 1.4rem system-ui,sans-serif;color:var(--ink);background:var(--paper);border:2px solid var(--ink);border-radius:8px;padding:10px 12px;margin-bottom:12px}
 .row{display:flex;gap:10px;flex-wrap:wrap}
 .tip{background:var(--mark);color:#1B2A4A;border-radius:6px;padding:8px 10px;margin:0 0 12px}
 .fb{font-weight:700;margin:0 0 6px}.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
@@ -165,6 +173,7 @@ function end(to){clearInterval(TM);const hits=S.res.filter(x=>x=="ok").length;le
  <div class="row"><button class="pri" id="again">Jogar de novo</button><button id="home">Trocar de assunto</button></div>`;
  document.getElementById("again").onclick=()=>start(S.k);document.getElementById("home").onclick=menu}
 menu();
+if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 </script>
 </body>
 </html>
