@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Desafio Matemático</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+:root{--paper:#F1F5F2;--grid:#CCDAD8;--ink:#1B2A4A;--card:#FFFFFF;--mark:#FFD84D;--ok:#1F7A4D;--bad:#B93A32;--mute:#5B6785;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#141B2D;--grid:#222C45;--ink:#E8ECF7;--card:#1D2640;--mark:#F2C94C;--ok:#52C98B;--bad:#FF7B72;--mute:#9AA6C6}}
+:root[data-theme="dark"]{--paper:#141B2D;--grid:#222C45;--ink:#E8ECF7;--card:#1D2640;--mark:#F2C94C;--ok:#52C98B;--bad:#FF7B72;--mute:#9AA6C6}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font:400 17px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif}
+main{max-width:520px;margin:0 auto;padding:20px 16px 40px}
+h1,h2{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:800;line-height:1.1;margin:0}
+h1{font-size:2.3rem}
+h1 span{background:var(--mark);color:#1B2A4A;padding:0 .2em}
+.sub{color:var(--mute);margin:8px 0 20px}
+.card{background:var(--card);border:2px solid var(--ink);border-radius:10px;box-shadow:4px 4px 0 var(--ink);padding:16px;margin-bottom:16px}
+button{font:700 1rem "Atkinson Hyperlegible",system-ui,sans-serif;color:var(--ink);background:var(--card);border:2px solid var(--ink);border-radius:8px;padding:12px 16px;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+button.pri{background:var(--mark);color:#1B2A4A}
+.topic{display:block;width:100%;text-align:left;margin-bottom:12px}
+.topic small{display:block;font-weight:400;color:var(--mute)}
+.bar{display:flex;gap:4px;margin-bottom:16px}
+.bar i{flex:1;height:10px;border:2px solid var(--ink);border-radius:3px;background:var(--card)}
+.bar i.ok{background:var(--ok)}.bar i.no{background:var(--bad)}.bar i.now{background:var(--mark)}
+.top{display:flex;justify-content:space-between;color:var(--mute);margin-bottom:8px}
+.q{font-size:1.3rem;line-height:1.45;margin:0 0 16px}
+input{width:100%;font:700 1.4rem "Atkinson Hyperlegible",system-ui,sans-serif;color:var(--ink);background:var(--paper);border:2px solid var(--ink);border-radius:8px;padding:10px 12px;margin-bottom:12px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.tip{background:var(--mark);color:#1B2A4A;border-radius:6px;padding:8px 10px;margin:0 0 12px}
+.fb{font-weight:700;margin:0 0 6px}.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+.big{font:800 3rem/1 "Bricolage Grotesque",system-ui,sans-serif;margin:8px 0}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+const R=(a,b)=>Math.floor(Math.random()*(b-a+1))+a,P=a=>a[R(0,a.length-1)];
+const NZ=(a,b)=>{let n=0;while(!n)n=R(a,b);return n};
+const t=(n,s)=>(n<0?" − ":" + ")+Math.abs(n)+s;
+const qd=(a,b,c)=>(a==1?"":a)+"x²"+t(b,"x")+t(c,"");
+const F=n=>String(Math.round(n*100)/100).replace(".",",");
+const TOPICS={
+fun:{n:"Funções",e:"Valor numérico, mínimo de parábola",g:d=>{
+ if(d==1){const a=R(2,5),b=NZ(-6,9),k=R(2,6),r=a*k+b;return[`Dada f(x) = ${a}x${t(b,"")}, calcule f(${k}).`,r,"Substitua x pelo valor dado.",`f(${k}) = ${a}·${k}${t(b,"")} = ${r}`]}
+ if(d==2){const a=R(1,3),b=NZ(-5,5),c=NZ(-6,6),k=R(2,4),r=a*k*k+b*k+c;return[`Dada f(x) = ${qd(a,b,c)}, calcule f(${k}).`,r,"Calcule a potência primeiro.",`f(${k}) = ${a}·${k*k}${t(b*k,"")}${t(c,"")} = ${r}`]}
+ const a=R(1,3),x=P([-4,-3,-2,-1,1,2,3,4,5]),b=-2*a*x,c=R(1,9),r=a*x*x+b*x+c;return[`Qual é o valor mínimo de f(x) = ${qd(a,b,c)}?`,r,"O vértice está em x = −b / 2a.",`x do vértice = −(${b}) / ${2*a} = ${x}. Então f(${x}) = ${r}`]}},
+prog:{n:"Progressões",e:"PA e PG: termo geral e soma",g:d=>{
+ if(d==1){const a=R(-5,10),r=R(2,6),n=R(8,15),v=a+(n-1)*r;return[`Em uma PA, a₁ = ${a} e a razão é ${r}. Qual é o termo a<sub>${n}</sub>?`,v,"aₙ = a₁ + (n − 1)·r",`a${n} = ${a} + ${n-1}·${r} = ${v}`]}
+ if(d==2){const a=R(1,5),r=R(2,4),n=R(6,12),l=a+(n-1)*r,v=(a+l)*n/2;return[`Em uma PA, a₁ = ${a} e a razão é ${r}. Qual é a soma dos ${n} primeiros termos?`,v,"Sₙ = (a₁ + aₙ)·n / 2",`a${n} = ${l}. S = (${a} + ${l})·${n} / 2 = ${v}`]}
+ const a=R(1,4),q=P([2,3]),n=R(4,6),v=a*(q**n-1)/(q-1);return[`Em uma PG, a₁ = ${a} e a razão é ${q}. Qual é a soma dos ${n} primeiros termos?`,v,"Sₙ = a₁·(qⁿ − 1) / (q − 1)",`S = ${a}·(${q**n} − 1) / ${q-1} = ${v}`]}},
+pot:{n:"Potências e logaritmos",e:"Equações exponenciais e logaritmos",g:d=>{
+ if(d==1){const b=R(2,5),k=R(2,4);return[`Se ${b}<sup>x</sup> = ${b**k}, quanto vale x?`,k,"Escreva o resultado como potência de "+b+".",`${b**k} = ${b}^${k}, logo x = ${k}`]}
+ if(d==2){const b=P([2,3,5]),k=R(2,4),c=P([2,3,10]),j=R(1,3);return[`Calcule log<sub>${b}</sub> ${b**k} + log<sub>${c}</sub> ${c**j}.`,k+j,"log_b(bᵏ) = k",`log${b} ${b**k} = ${k} e log${c} ${c**j} = ${j}. Soma = ${k+j}`]}
+ const b=P([2,3,5]),n=R(3,4),m=P([-3,-2,-1,1,2,3]);return[`Resolva ${b}<sup>x${t(m,"")}</sup> = ${b**n}. Qual é o valor de x?`,n-m,"Iguale os expoentes, pois as bases são iguais.",`${b**n} = ${b}^${n}. Então x${t(m,"")} = ${n}, logo x = ${n-m}`]}},
+trig:{n:"Triângulo retângulo",e:"Pitágoras e seno de 30°",g:d=>{
+ const T=P([[3,4,5],[5,12,13],[8,15,17],[7,24,25]]),k=d==1?P([1,2]):R(1,3),[a,b,c]=T.map(x=>x*k);
+ if(d==1)return[`Os catetos de um triângulo retângulo medem ${a} e ${b}. Qual é a hipotenusa?`,c,"a² + b² = c²",`${a}² + ${b}² = ${a*a+b*b}. Raiz = ${c}`];
+ if(d==2)return[`A hipotenusa mede ${c} e um cateto mede ${a}. Qual é o outro cateto?`,b,"Cateto² = hipotenusa² − cateto²",`${c}² − ${a}² = ${c*c-a*a}. Raiz = ${b}`];
+ const H=2*R(3,12);return[`Uma rampa de ${H} m de comprimento forma 30° com o chão. Que altura ela atinge, em metros?`,H/2,"sen 30° = 1/2. Altura = hipotenusa · seno.",`Altura = ${H}·sen 30° = ${H}·1/2 = ${H/2}`]}},
+pct:{n:"Porcentagem e juros",e:"Descontos, aumentos, juros compostos",g:d=>{
+ if(d==1){const p=P([10,20,25,30,40,50,75]),y=R(2,20)*20,v=p*y/100;return[`Quanto é ${p}% de ${y}?`,v,"Multiplique por "+p+" e divida por 100.",`${p}·${y} / 100 = ${v}`]}
+ if(d==2){const p=P([10,15,20,25,30]),y=R(2,20)*20,v=y*(100-p)/100;return[`Um produto custa R$ ${y} e recebe ${p}% de desconto. Qual é o novo preço, em reais?`,v,"Preço final = preço · (100 − desconto) / 100",`${y}·${100-p} / 100 = ${F(v)}`]}
+ const C=P([100,200,500,1000]),i=P([10,20]),v=C*(100+i)*(100+i)/1e4;return[`Um capital de R$ ${C} rende juros compostos de ${i}% ao mês durante 2 meses. Qual é o montante, em reais?`,v,"M = C·(1 + i)²",`M = ${C}·${(1+i/100).toFixed(2).replace(".",",")}² = ${F(v)}`]}}
+};
+const sh=a=>a.slice().sort(()=>Math.random()-.5),sm=a=>a.reduce((x,y)=>x+y,0),qa=(a,b,c)=>(a<0?'−':'')+(Math.abs(a)==1?'':Math.abs(a))+'x²'+t(b,'x')+t(c,'');
+Object.assign(TOPICS,{
+raz:{n:`Razão, proporção e finanças`,e:`Regra de três, escalas, juros simples`,g:d=>{const V={
+1:[()=>{const u=R(2,9),a=R(2,6),b=a+R(2,6),v=u*b;return[`${a} cadernos custam R$ ${u*a}. Quanto custam ${b} cadernos, em reais?`,v,`Descubra o preço de 1 caderno.`,`1 caderno = ${u*a} / ${a} = ${u}. Então ${b}·${u} = ${v}`,`regra de três simples`]},
+()=>{const a=R(2,9),b=R(2,9),k=R(2,6);return[`Se ${a}/${b} = x/${b*k}, quanto vale x?`,a*k,`Em uma proporção, os produtos cruzados são iguais.`,`${b*k} é ${k} vezes ${b}. Logo x = ${a}·${k} = ${a*k}`,`razão e proporção`]}],
+2:[()=>{const E=P([100000,200000,500000]),c=R(2,9),v=c*E/1e5;return[`Em um mapa com escala 1:${E}, dois pontos distam ${c} cm. Qual é a distância real, em km?`,v,`Distância real = distância no mapa · escala. Lembre que 1 km = 100 000 cm.`,`${c}·${E} = ${c*E} cm = ${v} km`,`escala`]},
+()=>{const n=P([4,6,8]),dy=P([6,12,18]),m=P([n*2,n/2]),v=n*dy/m;return[`${n} operários fazem uma obra em ${dy} dias. Em quantos dias ${m} operários, no mesmo ritmo, fazem a mesma obra?`,v,`Mais operários, menos dias: grandezas inversamente proporcionais.`,`${n}·${dy} = ${n*dy} = ${m}·x, logo x = ${v}`,`regra de três inversa`]},
+()=>{const C=P([200,500,1000]),i=P([2,5,10]),n=R(3,8),v=C*(1+i*n/100);return[`Um capital de R$ ${C} rende juros simples de ${i}% ao mês durante ${n} meses. Qual é o montante, em reais?`,v,`Juros simples: J = C·i·n. Montante = C + J.`,`J = ${C}·${F(i/100)}·${n} = ${F(C*i*n/100)}. Montante = ${F(v)}`,`juros simples`]}],
+3:[()=>{const a=R(2,5),dy=R(2,6),b=R(a+1,8),e=R(2,9),r=R(2,8);return[`${a} máquinas produzem ${a*dy*r} peças em ${dy} dias. Quantas peças ${b} máquinas produzem em ${e} dias?`,b*e*r,`Regra de três composta: mais máquinas e mais dias, mais peças (diretamente proporcionais).`,`Cada máquina faz ${r} peças por dia. Então ${b}·${e}·${r} = ${b*e*r}`,`regra de três composta`]},
+()=>{const x=P([20,40,50,80,100,200]),p=P([10,20,25,50]),y=x*(100+p)/100;return[`Um produto subiu de R$ ${x} para R$ ${F(y)}. Qual foi o aumento percentual (%)?`,p,`Aumento percentual = (aumento / valor inicial) · 100.`,`Aumento = ${F(y-x)}. ${F(y-x)} / ${x} = ${F(p/100)}, ou seja, ${p}%`,`variação percentual`]}]};
+return P(V[d])()}},
+est:{n:`Estatística`,e:`Média, moda, mediana, dispersão e tabelas`,g:d=>{
+const U=n=>{const s=[];while(s.length<n){const v=R(1,30);if(!s.includes(v))s.push(v)}return s},O=a=>a.slice().sort((x,y)=>x-y);
+const V={
+1:[()=>{let l,s;do{const m=R(5,12);l=[R(2,14),R(2,14),R(2,14),R(2,14)];s=m*5-sm(l)}while(s<1||s>20);l.push(s);l=sh(l);return[`Qual é a média aritmética de ${l.join('; ')}?`,sm(l)/5,`Média = soma dos valores / quantidade de valores.`,`Soma = ${sm(l)}. ${sm(l)} / 5 = ${sm(l)/5}`,`média aritmética simples`]},
+()=>{const m=R(2,9),o=sh([1,2,3,4,5,6,7,8,9,10,11].filter(x=>x!=m)).slice(0,3),l=sh([m,m,m,...o]);return[`Qual é a moda do conjunto ${l.join('; ')}?`,m,`A moda é o valor que mais se repete.`,`${m} aparece 3 vezes, mais que qualquer outro valor`,`moda`]},
+()=>{const s=U(5),o=O(s);return[`Qual é a mediana de ${s.join('; ')}?`,o[2],`Coloque os valores em ordem crescente. A mediana é o valor central.`,`Em ordem: ${o.join('; ')}. O valor central é ${o[2]}`,`mediana`]}],
+2:[()=>{const a=R(3,10),b=R(3,10),c=R(3,10),v=(a*2+b*3+c*5)/10;return[`Em um curso, a prova 1 tem peso 2, a prova 2 tem peso 3 e a prova 3 tem peso 5. Com notas ${a}, ${b} e ${c}, qual é a média ponderada?`,v,`Média ponderada = soma de (nota · peso) / soma dos pesos.`,`(${a}·2 + ${b}·3 + ${c}·5) / 10 = ${a*2+b*3+c*5} / 10 = ${F(v)}`,`média ponderada`]},
+()=>{const s=U(6),o=O(s),v=(o[2]+o[3])/2;return[`Qual é a mediana de ${s.join('; ')}?`,v,`Com quantidade par de valores, a mediana é a média dos dois valores centrais.`,`Em ordem: ${o.join('; ')}. Mediana = (${o[2]} + ${o[3]}) / 2 = ${F(v)}`,`mediana (quantidade par)`]},
+()=>{const s=U(6),o=O(s),v=o[5]-o[0];return[`Qual é a amplitude do conjunto ${s.join('; ')}?`,v,`Amplitude = maior valor − menor valor.`,`${o[5]} − ${o[0]} = ${v}`,`amplitude (dispersão)`]}],
+3:[()=>{const v1=P([4,5,6]),v2=P([7,8]),v3=P([9,10]),f1=R(1,4),f2=R(2,4),f3=10-f1-f2,v=(v1*f1+v2*f2+v3*f3)/10;return[`Tabela de notas e frequências: nota ${v1} (${f1} alunos), nota ${v2} (${f2} alunos), nota ${v3} (${f3} alunos). Qual é a média da turma?`,v,`Média = soma de (valor · frequência) / total de alunos.`,`(${v1}·${f1} + ${v2}·${f2} + ${v3}·${f3}) / 10 = ${F(v1*f1+v2*f2+v3*f3)} / 10 = ${F(v)}`,`leitura de tabela: média com frequências`]},
+()=>{const m=R(8,14),d1=R(1,3),d2=d1+R(1,3),v=(d1*d1+d2*d2)/2;return[`Qual é a variância populacional de ${sh([m-d2,m-d1,m+d1,m+d2]).join('; ')}?`,v,`Variância = média dos quadrados dos desvios em relação à média.`,`Média = ${m}. Desvios: ${[-d2,-d1,d1,d2].join('; ')}. A soma dos quadrados é ${2*(d1*d1+d2*d2)}. Dividindo por 4: ${F(v)}`,`variância (dispersão)`]},
+()=>{const T=P([20,25,50]),a=R(Math.ceil(T*.4),T-8),b=R(2,5),c=T-a-b,v=a*100/T;return[`Em uma turma de ${T} alunos, a tabela mostra: aprovados ${a}, em recuperação ${b}, reprovados ${c}. Qual é a porcentagem de aprovados?`,v,`Porcentagem = parte / total · 100.`,`${a} / ${T} · 100 = ${v}%`,`leitura de tabela: porcentagem`]}]};
+return P(V[d])()}},
+vol:{n:`Volume e capacidade`,e:`Prismas, cilindros, cones, esferas, litros`,g:d=>{const V={
+1:[()=>{const a=R(2,9);return[`Um cubo tem aresta de ${a} cm. Qual é o volume, em cm³?`,a**3,`Volume do cubo = aresta³.`,`${a}³ = ${a**3}`,`volume do cubo`]},
+()=>{const a=R(2,8),b=R(2,8),c=R(2,8);return[`Um paralelepípedo mede ${a} cm, ${b} cm e ${c} cm. Qual é o volume, em cm³?`,a*b*c,`Volume = comprimento · largura · altura.`,`${a}·${b}·${c} = ${a*b*c}`,`volume do paralelepípedo`]},
+()=>{const v=R(2,9);return[`Uma caixa-d’água tem ${v} m³. Quantos litros ela comporta?`,v*1000,`1 m³ = 1000 litros.`,`${v}·1000 = ${v*1000} litros`,`conversão de m³ para litros`]}],
+2:[()=>{const r=R(2,5),h=R(2,10),v=3.14*r*r*h;return[`Um cilindro tem raio ${r} cm e altura ${h} cm. Qual é o volume, em cm³? Use π = 3,14.`,v,`V = π·r²·h`,`3,14·${r*r}·${h} = ${F(v)}`,`volume do cilindro`]},
+()=>{const b=2*R(2,6),ht=R(2,6),H=R(3,9);return[`Um prisma tem como base um triângulo de base ${b} cm e altura ${ht} cm. A altura do prisma é ${H} cm. Qual é o volume, em cm³?`,b*ht/2*H,`V = área da base · altura do prisma.`,`Área da base = ${b}·${ht} / 2 = ${b*ht/2}. V = ${b*ht/2}·${H} = ${b*ht/2*H}`,`volume do prisma`]},
+()=>{const a=R(3,8),b=R(2,6),c=R(1,3);return[`Uma piscina tem ${a} m de comprimento, ${b} m de largura e ${c} m de profundidade. Quantos litros de água ela comporta quando cheia?`,a*b*c*1000,`Calcule o volume em m³ e converta: 1 m³ = 1000 L.`,`V = ${a}·${b}·${c} = ${a*b*c} m³ = ${a*b*c*1000} L`,`capacidade em litros`]}],
+3:[()=>{const r=R(2,6),h=3*R(1,5);return[`Um cone tem raio ${r} cm e altura ${h} cm. Use π = 3. Qual é o volume, em cm³?`,r*r*h,`V = (1/3)·π·r²·h`,`(1/3)·3·${r*r}·${h} = ${r*r*h}`,`volume do cone`]},
+()=>{const r=R(1,5);return[`Uma esfera tem raio ${r} cm. Use π = 3. Qual é o volume, em cm³?`,4*r**3,`V = (4/3)·π·r³`,`(4/3)·3·${r**3} = 4·${r**3} = ${4*r**3}`,`volume da esfera`]},
+()=>{const r=R(1,4),h=R(2,6);return[`Um tanque cilíndrico tem raio ${r} m e altura ${h} m. Use π = 3. Quantos litros ele comporta?`,3*r*r*h*1000,`Calcule V = π·r²·h em m³ e depois converta para litros.`,`V = 3·${r*r}·${h} = ${3*r*r*h} m³ = ${3*r*r*h*1000} L`,`capacidade de cilindro em litros`]}]};
+return P(V[d])()}},
+area:{n:`Áreas e perímetros`,e:`Polígonos, triângulos, círculo e circunferência`,g:d=>{const V={
+1:[()=>{const a=R(3,12),b=R(2,9);return[`Um retângulo mede ${a} cm por ${b} cm. Qual é o perímetro, em cm?`,2*(a+b),`Perímetro = soma de todos os lados.`,`2·(${a} + ${b}) = ${2*(a+b)}`,`perímetro do retângulo`]},
+()=>{const b=2*R(2,8),h=R(3,10);return[`Um triângulo tem base ${b} cm e altura ${h} cm. Qual é a área, em cm²?`,b*h/2,`Área = base · altura / 2.`,`${b}·${h} / 2 = ${b*h/2}`,`área do triângulo`]},
+()=>{const l=R(3,12);return[`Qual é a área de um quadrado de lado ${l} cm, em cm²?`,l*l,`Área do quadrado = lado².`,`${l}² = ${l*l}`,`área do quadrado`]}],
+2:[()=>{const r=R(2,9),v=6.28*r;return[`Qual é o comprimento de uma circunferência de raio ${r} cm? Use π = 3,14.`,v,`C = 2·π·r`,`2·3,14·${r} = ${F(v)} cm`,`comprimento da circunferência`]},
+()=>{const r=R(2,8),v=3.14*r*r;return[`Qual é a área de um círculo de raio ${r} cm, em cm²? Use π = 3,14.`,v,`A = π·r²`,`3,14·${r*r} = ${F(v)}`,`área do círculo`]},
+()=>{const n=P([4,5,6,8,10,12]);return[`Qual é a medida, em graus, de cada ângulo interno de um polígono regular de ${n} lados?`,(n-2)*180/n,`Soma dos ângulos internos = (n − 2)·180°. Divida por n.`,`(${n} − 2)·180 / ${n} = ${(n-2)*180} / ${n} = ${(n-2)*180/n}°`,`ângulo interno de polígono regular`]}],
+3:[()=>{const B=R(6,12),b=R(2,5),h=2*R(2,5);return[`Um trapézio tem bases ${B} cm e ${b} cm e altura ${h} cm. Qual é a área, em cm²?`,(B+b)*h/2,`Área = (base maior + base menor) · altura / 2.`,`(${B} + ${b})·${h} / 2 = ${(B+b)*h/2}`,`área do trapézio`]},
+()=>{const r=R(2,8);return[`A área de um círculo é ${3*r*r} cm². Usando π = 3, qual é o raio, em cm?`,r,`A = π·r². Isole r².`,`${3*r*r} / 3 = ${r*r}. Raio = ${r}`,`raio a partir da área do círculo`]},
+()=>{const T=P([[3,4,5],[5,12,13],[8,15,17]]),k=R(1,2),[a,b,c]=T.map(x=>x*k);return[`Um triângulo retângulo tem hipotenusa ${c} cm e um cateto de ${a} cm. Qual é a sua área, em cm²?`,a*b/2,`Descubra o outro cateto com Pitágoras e depois use área = base · altura / 2.`,`Outro cateto = ${b}. Área = ${a}·${b} / 2 = ${a*b/2}`,`área de triângulo retângulo`]}]};
+return P(V[d])()}},
+fa2:{n:`Funções afim e quadrática`,e:`Zeros, gráfico, vértice, máximos e mínimos`,g:d=>{const V={
+1:[()=>{const a=NZ(-4,5),r=NZ(-6,6),b=-a*r;return[`Qual é o zero (raiz) da função f(x) = ${a}x${t(b,'')}?`,r,`O zero é o valor de x em que f(x) = 0.`,`${a}x${t(b,'')} = 0, então x = ${-b} / ${a} = ${r}`,`zero da função afim`]},
+()=>{const a=NZ(-4,5),b=NZ(-5,8),k=R(2,5),y=b+a*k;return[`Uma reta passa pelos pontos (0, ${b}) e (${k}, ${y}). Qual é o seu coeficiente angular?`,a,`Coeficiente angular = variação de y / variação de x.`,`(${y} − (${b})) / (${k} − 0) = ${y-b} / ${k} = ${a}`,`coeficiente angular (interpretação gráfica)`]}],
+2:[()=>{const r1=R(1,5),r2=r1+R(1,4);return[`Qual é a maior raiz da equação x²${t(-(r1+r2),'x')}${t(r1*r2,'')} = 0?`,r2,`Soma das raízes = −b/a e produto = c/a.`,`Soma = ${r1+r2} e produto = ${r1*r2}. As raízes são ${r1} e ${r2}`,`raízes da equação do 2º grau`]},
+()=>{const a=R(1,3),b=NZ(-5,5),c=NZ(-4,4);return[`Qual é o discriminante (Δ) de f(x) = ${qd(a,b,c)}?`,b*b-4*a*c,`Δ = b² − 4·a·c`,`Δ = (${b})² − 4·${a}·(${c}) = ${b*b-4*a*c}`,`discriminante da função quadrática`]},
+()=>{const a=P([1,2,-1,-2]),b=NZ(-5,5),c=NZ(-9,9);return[`O gráfico de f(x) = ${qa(a,b,c)} corta o eixo y em qual ordenada?`,c,`O gráfico corta o eixo y quando x = 0.`,`f(0) = ${c}`,`interpretação gráfica da parábola`]}],
+3:[()=>{const a=-R(1,3),x=P([-3,-2,-1,1,2,3,4]),b=-2*a*x,c=R(1,9),v=a*x*x+b*x+c;return[`Qual é o valor máximo de f(x) = ${qa(a,b,c)}?`,v,`Como a < 0, a concavidade é para baixo. O vértice está em x = −b / 2a.`,`x do vértice = ${-b} / ${2*a} = ${x}. Máximo = f(${x}) = ${v}`,`vértice e valor máximo`]},
+()=>{const T=R(2,6);return[`A altura de uma bola é h(t) = −t²${t(2*T,'t')} metros, com t em segundos. Qual é a altura máxima, em metros?`,T*T,`O máximo ocorre no vértice: t = −b / 2a.`,`t = ${-2*T} / (−2) = ${T}. h(${T}) = −${T*T} + ${2*T*T} = ${T*T}`,`máximo em problema contextualizado`]},
+()=>{const a=R(1,3),x=P([-3,-2,-1,1,2,3,4]),b=-2*a*x,c=R(1,9);return[`Em que valor de x a função f(x) = ${qd(a,b,c)} atinge o seu valor mínimo?`,x,`O mínimo ocorre no vértice: x = −b / 2a.`,`x = −(${b}) / ${2*a} = ${x}`,`coordenada x do vértice`]}]};
+return P(V[d])()}}
+});
+const SUB={fun:{1:"valor numérico de função afim",2:"valor numérico de função quadrática",3:"vértice e valor mínimo da parábola"},prog:{1:"termo geral da PA",2:"soma dos termos da PA",3:"soma dos termos da PG"},pot:{1:"equação exponencial simples",2:"definição de logaritmo",3:"equação exponencial com expoentes iguais"},trig:{1:"Pitágoras: hipotenusa",2:"Pitágoras: cateto",3:"seno de 30° em problemas de rampa"},pct:{1:"porcentagem de um valor",2:"desconto percentual",3:"juros compostos"}};
+const app=document.getElementById("app");let S={};
+let TM;const mm=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+function tick(){const s=Math.max(0,Math.ceil((S.end-Date.now())/1000)),el=document.getElementById("tm");if(el){el.textContent=mm(s);el.style.color=s<=300?"var(--bad)":""}if(s<=0){clearInterval(TM);end(true)}}
+function menu(){let b=0;try{b=+localStorage.getItem("dm_best")||0}catch(e){}
+ app.innerHTML=`<h1>Desafio <span>Matemático</span></h1><p class="sub">10 questões em 1600 segundos (26:40), da mais fácil à mais difícil. O cronômetro não para até o fim da prova. Use papel e lápis se precisar.${b?" Recorde: "+b+" pontos.":""}</p>`+
+ Object.entries(TOPICS).map(([k,v])=>`<button class="topic" data-k="${k}">${v.n}<small>${v.e}</small></button>`).join("")+
+ `<button class="topic pri" data-k="mix">Misto<small>Todos os assuntos embaralhados</small></button>`;
+ app.querySelectorAll("[data-k]").forEach(el=>el.onclick=()=>start(el.dataset.k))}
+function start(k){clearInterval(TM);S={k,i:0,score:0,streak:0,res:[],miss:{},hint:false,done:false,end:Date.now()+1600000};TM=setInterval(tick,1000);next()}
+function next(){if(S.i>=10)return end();
+ const d=S.i<3?1:S.i<7?2:3,key=S.k=="mix"?P(Object.keys(TOPICS)):S.k;
+ const [q,a,tip,ex,sub]=TOPICS[key].g(d);S.cur={q,a,tip,ex,d,key,sub};S.hint=false;S.done=false;draw()}
+function draw(){const c=S.cur;
+ const bar=Array.from({length:10},(_,i)=>`<i class="${i<S.i?S.res[i]:i==S.i?"now":""}"></i>`).join("");
+ app.innerHTML=`<div class="top"><span>Questão ${S.i+1} de 10</span><span id="tm" style="font-weight:700">${mm(Math.max(0,Math.ceil((S.end-Date.now())/1000)))}</span><span>${S.score} pontos</span></div><div class="bar">${bar}</div>
+ <div class="card"><p class="q">${c.q}</p><div id="tip"></div>
+ <input id="ans" inputmode="decimal" autocomplete="off" aria-label="Sua resposta" placeholder="Sua resposta">
+ <div class="row"><button class="pri" id="ok">Responder</button><button id="hint">Dica (−3)</button></div></div><div id="fb"></div>`;
+ const inp=document.getElementById("ans");inp.focus();
+ inp.onkeydown=e=>{if(e.key=="Enter")check()};
+ document.getElementById("ok").onclick=check;
+ document.getElementById("hint").onclick=()=>{S.hint=true;document.getElementById("tip").innerHTML=`<p class="tip">Dica: ${c.tip}</p>`}}
+function check(){if(S.done)return;const inp=document.getElementById("ans"),v=parseFloat(inp.value.replace(",","."));
+ if(isNaN(v)){inp.focus();return}
+ S.done=true;const c=S.cur,ok=Math.abs(v-c.a)<0.01;let g=0;
+ if(ok){S.streak++;g=Math.max(5,10+Math.min(S.streak-1,5)*2-(S.hint?3:0));S.score+=g}else S.streak=0;
+ S.res[S.i]=ok?"ok":"no";
+ if(!ok){const id=c.key+"|"+(c.sub||c.d);S.miss[id]=S.miss[id]||{n:0,tip:c.tip};S.miss[id].n++;S.miss[id].tip=c.tip}
+ document.getElementById("ok").disabled=true;document.getElementById("hint").disabled=true;inp.disabled=true;
+ document.getElementById("fb").innerHTML=`<div class="card"><p class="fb ${ok?"ok":"no"}">${ok?`Correto! +${g} pontos${S.streak>2?` (${S.streak} acertos seguidos)`:""}`:`Não foi dessa vez. A resposta é ${F(c.a)}.`}</p><p style="margin:0 0 12px">${c.ex}</p><button class="pri" id="nx">${S.i==9?"Ver resultado":"Próxima"}</button></div>`;
+ const n=document.getElementById("nx");n.focus();n.onclick=()=>{S.i++;next()}}
+function end(to){clearInterval(TM);const hits=S.res.filter(x=>x=="ok").length;let b=0;
+ try{b=+localStorage.getItem("dm_best")||0;if(S.score>b){b=S.score;localStorage.setItem("dm_best",b)}}catch(e){}
+ const ans=S.res.filter(Boolean).length,used=Math.min(1600,Math.round((Date.now()-(S.end-1600000))/1000)),late=to&&ans<10?`<div class="card"><p style="margin:0">Faltaram ${10-ans} questões por falta de tempo. Treine a velocidade nos assuntos em que você mais erra.</p></div>`:"",ms=Object.entries(S.miss).sort((x,y)=>y[1].n-x[1].n),H=`<h2 style="font-size:1.3rem;margin-bottom:10px">Pontos para estudar mais</h2>`,study=ms.length?`<div class="card">${H}${ms.map(([id,v])=>{const[k,d]=id.split("|");return `<p style="margin:0 0 10px"><b>${TOPICS[k].n}: ${(SUB[k]||{})[d]||d}</b> (${v.n} ${v.n>1?"erros":"erro"})<br><span style="color:var(--mute)">${v.tip}</span></p>`}).join("")}</div>`:`<div class="card">${H}<p style="margin:0">Nenhum! Você acertou tudo nesta rodada. Tente outro assunto.</p></div>`;
+ const m=hits==10?"Perfeito! Você domina esse assunto.":hits>=7?"Muito bem! Falta pouco para a nota máxima.":hits>=4?"Bom começo. Revise as dicas e tente de novo.":"Pratique mais uma rodada. Cada erro mostra o caminho certo.";
+ app.innerHTML=`<h2>Fim da rodada</h2><div class="card"><div class="big">${S.score}</div><p style="margin:0 0 4px">pontos, com ${hits} de 10 acertos</p><p style="margin:0 0 4px;color:var(--mute)">${to?"Tempo esgotado! Respondidas: "+ans+" de 10":"Tempo usado: "+mm(used)+" de 26:40"}</p><p style="margin:0 0 12px;color:var(--mute)">Recorde: ${b} pontos</p><p style="margin:0">${m}</p></div>${study}${late}
+ <div class="row"><button class="pri" id="again">Jogar de novo</button><button id="home">Trocar de assunto</button></div>`;
+ document.getElementById("again").onclick=()=>start(S.k);document.getElementById("home").onclick=menu}
+menu();
+</script>
+</body>
+</html>
