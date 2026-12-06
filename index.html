@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Desafio Matemático</title>
-<meta name="description" content="Prova cronometrada de matemática do ensino médio: 10 questões em 1600 segundos, com alternativas A, B, C e D.">
+<meta name="description" content="Prova cronometrada de matemática do ensino médio: 10 questões em 20 minutos, com alternativas A, B, C e D.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="Desafio Matemático">
-<meta property="og:description" content="10 questões em 1600 segundos. Treine matemática do ensino médio e do ENEM e compare sua pontuação com os amigos.">
+<meta property="og:description" content="10 questões em 20 minutos. Treine matemática do ensino médio e do ENEM e compare sua pontuação com os amigos.">
 <meta property="og:url" content="https://juliocesarsantoslopes-star.github.io/desafio-matematico/">
 <meta property="og:image" content="https://juliocesarsantoslopes-star.github.io/desafio-matematico/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -161,11 +161,11 @@ function share(t){hit("compartilhamentos",1);if(navigator.share)navigator.share(
 let TM;const mm=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
 function tick(){const s=Math.max(0,Math.ceil((S.end-Date.now())/1000)),el=document.getElementById("tm");if(el){el.textContent=mm(s);el.style.color=s<=300?"var(--bad)":""}if(s<=0){clearInterval(TM);end(true)}}
 function menu(){visit();let b=0;try{b=+localStorage.getItem("dm_best")||0}catch(e){}
- app.innerHTML=`<h1>Desafio <span>Matemático</span></h1><p class="sub">10 questões em 1600 segundos (26:40), da mais fácil à mais difícil. O cronômetro não para até o fim da prova. Use papel e lápis se precisar.${b?" Recorde: "+b+" pontos.":""}</p>`+
+ app.innerHTML=`<h1>Desafio <span>Matemático</span></h1><p class="sub">10 questões em 1200 segundos (20:00), da mais fácil à mais difícil. O cronômetro não para até o fim da prova. Use papel e lápis se precisar.${b?" Recorde: "+b+" pontos.":""}</p>`+
  Object.entries(TOPICS).map(([k,v])=>`<button class="topic" data-k="${k}">${v.n}<small>${v.e}</small></button>`).join("")+
  `<button class="topic pri" data-k="mix">Misto<small>Todos os assuntos embaralhados</small></button><button class="topic" id="shm">Convidar um amigo<small>Compartilhe o jogo pelo WhatsApp</small></button>`;
- app.querySelectorAll("[data-k]").forEach(el=>el.onclick=()=>start(el.dataset.k));document.getElementById("shm").onclick=()=>share("Estou treinando matemática do ensino médio no Desafio Matemático: 10 questões em 1600 segundos. Topa o desafio?")}
-function start(k){clearInterval(TM);S={k,i:0,score:0,streak:0,res:[],miss:{},hint:false,done:false,end:Date.now()+1600000};TM=setInterval(tick,1000);next()}
+ app.querySelectorAll("[data-k]").forEach(el=>el.onclick=()=>start(el.dataset.k));document.getElementById("shm").onclick=()=>share("Estou treinando matemática do ensino médio no Desafio Matemático: 10 questões em 20 minutos. Topa o desafio?")}
+function start(k){clearInterval(TM);S={k,i:0,score:0,streak:0,res:[],miss:{},hint:false,done:false,end:Date.now()+1200000};TM=setInterval(tick,1000);next()}
 function next(){if(S.i>=10)return end();
  const d=S.i<3?1:S.i<7?2:3,key=S.k=="mix"?P(Object.keys(TOPICS)):S.k;
  const [q,a,tip,ex,sub]=TOPICS[key].g(d);S.cur={q,a,tip,ex,d,key,sub,opts:mkOpts(a)};S.hint=false;S.done=false;draw()}
@@ -190,9 +190,9 @@ function check(pick){if(S.done)return;const v=S.cur.opts[pick];
  const n=document.getElementById("nx");n.focus();n.onclick=()=>{S.i++;next()}}
 function end(to){clearInterval(TM);hit("partidas",1);const hits=S.res.filter(x=>x=="ok").length;let b=0;
  try{b=+localStorage.getItem("dm_best")||0;if(S.score>b){b=S.score;localStorage.setItem("dm_best",b)}}catch(e){}
- const ans=S.res.filter(Boolean).length,used=Math.min(1600,Math.round((Date.now()-(S.end-1600000))/1000)),late=to&&ans<10?`<div class="card"><p style="margin:0">Faltaram ${10-ans} questões por falta de tempo. Treine a velocidade nos assuntos em que você mais erra.</p></div>`:"",ms=Object.entries(S.miss).sort((x,y)=>y[1].n-x[1].n),H=`<h2 style="font-size:1.3rem;margin-bottom:10px">Pontos para estudar mais</h2>`,study=ms.length?`<div class="card">${H}${ms.map(([id,v])=>{const[k,d]=id.split("|");return `<p style="margin:0 0 10px"><b>${TOPICS[k].n}: ${(SUB[k]||{})[d]||d}</b> (${v.n} ${v.n>1?"erros":"erro"})<br><span style="color:var(--mute)">${v.tip}</span></p>`}).join("")}</div>`:`<div class="card">${H}<p style="margin:0">Nenhum! Você acertou tudo nesta rodada. Tente outro assunto.</p></div>`;
+ const ans=S.res.filter(Boolean).length,used=Math.min(1200,Math.round((Date.now()-(S.end-1200000))/1000)),late=to&&ans<10?`<div class="card"><p style="margin:0">Faltaram ${10-ans} questões por falta de tempo. Treine a velocidade nos assuntos em que você mais erra.</p></div>`:"",ms=Object.entries(S.miss).sort((x,y)=>y[1].n-x[1].n),H=`<h2 style="font-size:1.3rem;margin-bottom:10px">Pontos para estudar mais</h2>`,study=ms.length?`<div class="card">${H}${ms.map(([id,v])=>{const[k,d]=id.split("|");return `<p style="margin:0 0 10px"><b>${TOPICS[k].n}: ${(SUB[k]||{})[d]||d}</b> (${v.n} ${v.n>1?"erros":"erro"})<br><span style="color:var(--mute)">${v.tip}</span></p>`}).join("")}</div>`:`<div class="card">${H}<p style="margin:0">Nenhum! Você acertou tudo nesta rodada. Tente outro assunto.</p></div>`;
  const m=hits==10?"Perfeito! Você domina esse assunto.":hits>=7?"Muito bem! Falta pouco para a nota máxima.":hits>=4?"Bom começo. Revise as dicas e tente de novo.":"Pratique mais uma rodada. Cada erro mostra o caminho certo.";
- app.innerHTML=`<h2>Fim da rodada</h2><div class="card"><div class="big">${S.score}</div><p style="margin:0 0 4px">pontos, com ${hits} de 10 acertos</p><p style="margin:0 0 4px;color:var(--mute)">${to?"Tempo esgotado! Respondidas: "+ans+" de 10":"Tempo usado: "+mm(used)+" de 26:40"}</p><p style="margin:0 0 12px;color:var(--mute)">Recorde: ${b} pontos</p><p style="margin:0">${m}</p></div>${study}${late}
+ app.innerHTML=`<h2>Fim da rodada</h2><div class="card"><div class="big">${S.score}</div><p style="margin:0 0 4px">pontos, com ${hits} de 10 acertos</p><p style="margin:0 0 4px;color:var(--mute)">${to?"Tempo esgotado! Respondidas: "+ans+" de 10":"Tempo usado: "+mm(used)+" de 20:00"}</p><p style="margin:0 0 12px;color:var(--mute)">Recorde: ${b} pontos</p><p style="margin:0">${m}</p></div>${study}${late}
  <div class="row"><button class="pri" id="again">Jogar de novo</button><button id="shr">Compartilhar resultado</button><button id="home">Trocar de assunto</button></div>`;
  document.getElementById("again").onclick=()=>start(S.k);document.getElementById("shr").onclick=()=>share(`Fiz ${S.score} pontos e acertei ${hits} de 10 no Desafio Matemático! Consegue me superar?`);document.getElementById("home").onclick=menu}
 menu();

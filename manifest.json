@@ -1,7 +1,7 @@
 {
   "name": "Desafio Matemático",
   "short_name": "Desafio",
-  "description": "Prova cronometrada de matemática do ensino médio, com 10 questões em 1600 segundos.",
+  "description": "Prova cronometrada de matemática do ensino médio, com 10 questões em 20 minutos.",
   "lang": "pt-BR",
   "start_url": "./",
   "scope": "./",
