@@ -9,8 +9,8 @@
 <meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="Desafio Matemático">
 <meta property="og:description" content="10 questões em 20 minutos. Treine matemática do ensino médio e do ENEM e compare sua pontuação com os amigos.">
-<meta property="og:url" content="https://juliocesarsantoslopes-star.github.io/desafio-matematico/">
-<meta property="og:image" content="https://juliocesarsantoslopes-star.github.io/desafio-matematico/og.png">
+<meta property="og:url" content="https://juliocesarsantoslopes-star.github.io/matematica-facil/">
+<meta property="og:image" content="https://juliocesarsantoslopes-star.github.io/matematica-facil/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1B2A4A">
 <meta name="mobile-web-app-capable" content="yes">
@@ -156,7 +156,7 @@ const SUB={fun:{1:"valor numérico de função afim",2:"valor numérico de funç
 const app=document.getElementById("app");let S={};
 const r2=x=>Math.round(x*100)/100;
 function mkOpts(a){const A=r2(a),int=Number.isInteger(A),st=Math.max(1,Math.round(Math.abs(A)*.1)),pool=int?[A+1,A-1,A+2,A-2,A+st,A-st,A+2*st,A-2*st,A*2,A/2,-A,A+10,A-10]:[A+1,A-1,A+.5,A-.5,A+2,A-2,A*1.1,A*.9,A*2,A/2,A+.1,A-.1],seen=new Set([A]),out=[];for(const x of sh(pool)){const v=r2(x);if(out.length<3&&!seen.has(v)&&(A<0||v>=0)&&(!int||Number.isInteger(v))){seen.add(v);out.push(v)}}for(let k=3;out.length<3;k++){const v=r2(A+k);if(!seen.has(v)){seen.add(v);out.push(v)}}return sh([A,...out])}
-const URL_JOGO="https://juliocesarsantoslopes-star.github.io/desafio-matematico/",CN="desafiomat-jl26";
+const URL_JOGO="https://juliocesarsantoslopes-star.github.io/matematica-facil/",CN="desafiomat-jl26";
 function hit(k,up){try{fetch("https://api.counterapi.dev/v1/"+CN+"/"+k+(up?"/up":"/")).catch(()=>{})}catch(e){}}
 function visit(){try{if(!sessionStorage.getItem("v")){sessionStorage.setItem("v","1");hit("visitas",1)}}catch(e){}}
 function share(t){hit("compartilhamentos",1);if(navigator.share)navigator.share({text:t,url:URL_JOGO}).catch(()=>{});else window.open("https://wa.me/?text="+encodeURIComponent(t+" "+URL_JOGO),"_blank")}
