@@ -55,6 +55,8 @@ input{width:100%;font:700 1.4rem system-ui,sans-serif;color:var(--ink);backgroun
 .opt.right::after{content:"✓";margin-left:auto;font-weight:800;color:var(--ok)}
 .opt.wrong::after{content:"✗";margin-left:auto;font-weight:800;color:var(--bad)}
 .foot{max-width:520px;margin:0 auto;padding:0 16px 24px;text-align:center;font-size:.75rem;color:var(--mute)}
+.danger{border-color:var(--bad);color:var(--bad);box-shadow:3px 3px 0 var(--bad)}
+.foot a{color:inherit;font-weight:700;text-decoration:underline}
 .row{display:flex;gap:10px;flex-wrap:wrap}
 .tip{background:var(--mark);color:#1B2A4A;border-radius:6px;padding:8px 10px;margin:0 0 12px}
 .fb{font-weight:700;margin:0 0 6px}.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
@@ -63,7 +65,7 @@ input{width:100%;font:700 1.4rem system-ui,sans-serif;color:var(--ink);backgroun
 </head>
 <body>
 <main id="app"></main>
-<footer class="foot">Feito por JCL Soft Tech</footer>
+<footer class="foot">Feito por <a href="https://wa.me/5592985364595?text=Ol%C3%A1!%20Vim%20pelo%20Desafio%20Matem%C3%A1tico." target="_blank" rel="noopener">JCL Soft Tech</a></footer>
 <script>
 const R=(a,b)=>Math.floor(Math.random()*(b-a+1))+a,P=a=>a[R(0,a.length-1)];
 const NZ=(a,b)=>{let n=0;while(!n)n=R(a,b);return n};
@@ -158,6 +160,7 @@ const URL_JOGO="https://juliocesarsantoslopes-star.github.io/desafio-matematico/
 function hit(k,up){try{fetch("https://api.counterapi.dev/v1/"+CN+"/"+k+(up?"/up":"/")).catch(()=>{})}catch(e){}}
 function visit(){try{if(!sessionStorage.getItem("v")){sessionStorage.setItem("v","1");hit("visitas",1)}}catch(e){}}
 function share(t){hit("compartilhamentos",1);if(navigator.share)navigator.share({text:t,url:URL_JOGO}).catch(()=>{});else window.open("https://wa.me/?text="+encodeURIComponent(t+" "+URL_JOGO),"_blank")}
+function quitBtn(){const b=document.getElementById("quit");let t;b.onclick=()=>{if(b.dataset.s){clearTimeout(t);clearInterval(TM);menu()}else{b.dataset.s=1;b.textContent="Toque de novo para sair";b.classList.add("danger");t=setTimeout(()=>{delete b.dataset.s;b.textContent="Desistir";b.classList.remove("danger")},3000)}}}
 let TM;const mm=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
 function tick(){const s=Math.max(0,Math.ceil((S.end-Date.now())/1000)),el=document.getElementById("tm");if(el){el.textContent=mm(s);el.style.color=s<=300?"var(--bad)":""}if(s<=0){clearInterval(TM);end(true)}}
 function menu(){visit();let b=0;try{b=+localStorage.getItem("dm_best")||0}catch(e){}
@@ -174,11 +177,11 @@ function draw(){const c=S.cur;
  app.innerHTML=`<div class="top"><span>Questão ${S.i+1} de 10</span><span id="tm" style="font-weight:700">${mm(Math.max(0,Math.ceil((S.end-Date.now())/1000)))}</span><span>${S.score} pontos</span></div><div class="bar">${bar}</div>
  <div class="card"><p class="q">${c.q}</p><div id="tip"></div>
  <div id="opts">${c.opts.map((o,i)=>`<button class="opt" data-i="${i}"><b>${"ABCD"[i]}</b><span>${F(o)}</span></button>`).join("")}</div>
- <div class="row"><button id="hint">Dica (−3)</button></div></div><div id="fb"></div>`;
+ <div class="row"><button id="hint">Dica (−3)</button><button id="quit">Desistir</button></div></div><div id="fb"></div>`;
  document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>check(+b.dataset.i));
  
  
- document.getElementById("hint").onclick=()=>{S.hint=true;document.getElementById("tip").innerHTML=`<p class="tip">Dica: ${c.tip}</p>`}}
+ quitBtn();document.getElementById("hint").onclick=()=>{S.hint=true;document.getElementById("tip").innerHTML=`<p class="tip">Dica: ${c.tip}</p>`}}
 function check(pick){if(S.done)return;const v=S.cur.opts[pick];
  
  S.done=true;const c=S.cur,ok=Math.abs(v-c.a)<0.01;let g=0;
