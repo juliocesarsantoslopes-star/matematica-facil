@@ -164,7 +164,7 @@ function quitBtn(){const b=document.getElementById("quit");let t;b.onclick=()=>{
 let TM;const mm=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
 function tick(){const s=Math.max(0,Math.ceil((S.end-Date.now())/1000)),el=document.getElementById("tm");if(el){el.textContent=mm(s);el.style.color=s<=300?"var(--bad)":""}if(s<=0){clearInterval(TM);end(true)}}
 function menu(){visit();let b=0;try{b=+localStorage.getItem("dm_best")||0}catch(e){}
- app.innerHTML=`<h1>Desafio <span>Matemático</span></h1><p class="sub">10 questões em 1200 segundos (20:00), da mais fácil à mais difícil. O cronômetro não para até o fim da prova. Use papel e lápis se precisar.${b?" Recorde: "+b+" pontos.":""}</p>`+
+ app.innerHTML=`<h1>Desafio <span>Matemático</span></h1><div style="height:16px"></div>`+
  Object.entries(TOPICS).map(([k,v])=>`<button class="topic" data-k="${k}">${v.n}<small>${v.e}</small></button>`).join("")+
  `<button class="topic pri" data-k="mix">Misto<small>Todos os assuntos embaralhados</small></button><button class="topic" id="shm">Convidar um amigo<small>Compartilhe o jogo pelo WhatsApp</small></button>`;
  app.querySelectorAll("[data-k]").forEach(el=>el.onclick=()=>start(el.dataset.k));document.getElementById("shm").onclick=()=>share("Estou treinando matemática do ensino médio no Desafio Matemático: 10 questões em 20 minutos. Topa o desafio?")}
