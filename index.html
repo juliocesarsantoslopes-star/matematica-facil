@@ -54,6 +54,7 @@ input{width:100%;font:700 1.4rem system-ui,sans-serif;color:var(--ink);backgroun
 .opt.wrong{border-color:var(--bad);box-shadow:3px 3px 0 var(--bad);background:color-mix(in srgb,var(--bad) 22%,var(--card))}
 .opt.right::after{content:"✓";margin-left:auto;font-weight:800;color:var(--ok)}
 .opt.wrong::after{content:"✗";margin-left:auto;font-weight:800;color:var(--bad)}
+.foot{max-width:520px;margin:0 auto;padding:0 16px 24px;text-align:center;font-size:.75rem;color:var(--mute)}
 .row{display:flex;gap:10px;flex-wrap:wrap}
 .tip{background:var(--mark);color:#1B2A4A;border-radius:6px;padding:8px 10px;margin:0 0 12px}
 .fb{font-weight:700;margin:0 0 6px}.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
@@ -62,6 +63,7 @@ input{width:100%;font:700 1.4rem system-ui,sans-serif;color:var(--ink);backgroun
 </head>
 <body>
 <main id="app"></main>
+<footer class="foot">Feito por JCL Soft Tech</footer>
 <script>
 const R=(a,b)=>Math.floor(Math.random()*(b-a+1))+a,P=a=>a[R(0,a.length-1)];
 const NZ=(a,b)=>{let n=0;while(!n)n=R(a,b);return n};
